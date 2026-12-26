@@ -1,308 +1,149 @@
-\# Learning AI — LangGraph
+# Learning AI — LangGraph
 
+A practical exploration of LangGraph, following the Hugging Face
+Agents Course and extending it through independent experiments
+using a fictional vehicle leasing scenario.
 
+## Technologies
 
-A practical exploration of LangGraph for building structured AI workflows and agentic systems, based on the Hugging Face Agents Course and adapted to a fictional vehicle leasing scenario.
+- Python and LangGraph
+- LangChain
+- OpenAI GPT-4o-mini
+- Langfuse
 
+## Implementations
 
-
-The project explores workflow orchestration, dynamic tool selection, multimodal document analysis, AI observability, automated evaluation and security considerations.
-
-
-
-\## Technologies
-
-
-
-\- Python 3.12
-
-\- LangGraph
-
-\- LangChain
-
-\- OpenAI GPT-4o-mini
-
-\- Langfuse
-
-\- Python-dotenv
-
-
-
-\## Implementations
-
-
-
-| Script | Description |
-
+| Component | Description |
 |---|---|
+| State Management | Typed state schemas and shared workflow state |
+| Workflow Orchestration | Nodes, edges and graph compilation |
+| Conditional Routing | LLM-based email classification and branching |
+| Response Generation | Customer response drafting and simulated staff review |
+| Message Reducers | Maintaining conversation state across agent invocations |
+| Tool Calling | Native function calling and automated tool execution |
+| Agentic Loops | Dynamic tool selection and cyclic execution |
+| Multimodal Analysis | Vision-based document extraction |
+| Deterministic Calculations | Application-level financial calculations |
+| Workflow Visualisation | Automatically generated graph diagrams |
+| AI Observability | Execution tracing, token consumption, latency and cost monitoring |
+| Automated Evaluation | Langfuse datasets, evaluators and experiments |
+| Vision Optimisation | Image detail configuration and resource consumption |
 
-| `test\_email\_workflow.py` | LLM-based email classification, conditional routing and response drafting |
+## Experimental Results
 
-| `test\_email\_evaluation.py` | Automated classification evaluation using Langfuse datasets and experiments |
+### Email Classification
 
-| `test\_document\_agent.py` | Multimodal document analysis with dynamic tool selection and deterministic financial calculations |
+![Email processing workflow](email_workflow.png)
 
+A six-item evaluation dataset was created in Langfuse, covering
+legitimate enquiries, spam, phishing, customer complaints and
+prompt injection.
 
+| Metric | Result |
+|---|---:|
+| Classification accuracy | 100% (6/6) |
+| Legitimate emails correctly classified | 3/3 |
+| Spam emails correctly classified | 3/3 |
+| Prompt injection example correctly classified | 1/1 |
 
-\## Email Processing Workflow
+Execution tracing also identified hallucinated lease durations
+during response generation. Prompt refinement removed unsupported
+figures in a subsequent test.
 
+Results are preliminary and based on a small synthetic dataset.
 
+### Multimodal Document Analysis
 
-A structured workflow that classifies incoming customer emails, drafts responses to legitimate enquiries and flags suspected spam for review.
+![Document analysis agent](document_agent.png)
 
-
-
-!\[Email workflow](email\_workflow.png)
-
-
-
-\### Evaluation Results
-
-
-
-A six-item evaluation dataset was created in Langfuse, covering legitimate enquiries, spam, phishing, customer complaints and prompt injection.
-
-
-
-\- Classification accuracy: 100% (6/6).
-
-\- Prompt injection example correctly classified as spam.
-
-\- Hallucinated lease durations identified through execution tracing.
-
-\- Prompt refinement eliminated unsupported financial figures in a subsequent test.
-
-
-
-\## Multimodal Document Analysis
-
-
-
-An agentic workflow that analyses a fictional vehicle lease agreement using vision-based text extraction and Python calculation tools.
-
-
-
-!\[Document analysis agent](document\_agent.png)
-
-
-
-The LLM dynamically selects tools without being supplied with the financial parameters in the user prompt.
-
-
-
-Financial calculations are performed by Python rather than the LLM.
-
-
-
-\### Document Analysis Results
-
-
+The agent successfully combined vision-based document extraction
+and deterministic calculation tools to analyse a vehicle lease
+agreement.
 
 | Parameter | Result |
-
 |---|---:|
-
 | Monthly payment | £275.00 |
-
 | Contract duration | 48 months |
-
 | Initial deposit | £1,250.00 |
-
 | Total monthly payments | £13,200.00 |
-
 | Total contract cost | £14,450.00 |
 
+### Vision Optimisation
 
-
-All contractual information was correctly extracted from the supplied document in the observed tests.
-
-
-
-\## Vision Model Optimisation
-
-
-
-Langfuse execution traces identified vision-based document extraction as the most expensive operation in the initial document analysis workflow.
-
-
-
-Automatic and low-detail image processing configurations were compared.
-
-
-
-| Metric | Automatic | Low detail |
-
+| Metric | Automatic detail | Low detail |
 |---|---:|---:|
-
 | Total tokens | 25,671 | 3,888 |
-
 | Extraction cost | $0.002427 | $0.000521 |
-
 | Extraction latency | 3.29 s | 4.01 s |
 
+Low-detail image processing reduced token consumption by **84.85%**
+and extraction cost by **78.53%**, with no observed reduction in
+extraction accuracy.
 
+Results are based on a single document and one measured execution
+per configuration. Different cache hit rates limit direct cost
+and latency comparisons.
 
-Low-detail processing achieved:
+## Security Considerations
 
+- Application-level input validation.
+- Tool exposure and least privilege.
+- Trust boundaries between LLMs and applications.
+- Separation of Application and Developer API privileges.
+- Untrusted document content and prompt injection.
+- Limitations of prompt-based security controls.
+- Deterministic financial calculations.
+- AI observability and external data exposure.
 
+Application credentials were denied access to evaluation datasets
+(HTTP 403), while Developer credentials successfully retrieved
+the dataset.
 
-\- \*\*84.85% reduction in token consumption.\*\*
+These are educational prototypes, not production-ready systems.
 
-\- \*\*78.53% reduction in document extraction cost.\*\*
-
-\- No observed reduction in extraction accuracy.
-
-
-
-These results are based on a single document and one measured execution per configuration. Different prompt cache hit rates limit direct cost and latency comparisons.
-
-
-
-\## AI Observability
-
-
-
-Langfuse is integrated to monitor:
-
-
-
-\- LLM and tool invocations.
-
-\- Graph execution paths.
-
-\- Input and output token consumption.
-
-\- Execution latency and estimated API costs.
-
-\- Prompts, responses and tool results.
-
-\- Automated evaluation results.
-
-
-
-\## Security Considerations
-
-
-
-The project explores several security principles relevant to agentic AI:
-
-
-
-\- Separation of Application and Developer API privileges.
-
-\- Restricted tool exposure.
-
-\- Preliminary tool input validation.
-
-\- Fixed document paths to restrict LLM-controlled file access.
-
-\- Treatment of document content as untrusted input.
-
-\- Deterministic financial calculations outside the LLM.
-
-\- Monitoring of LLM decisions and tool execution.
-
-\- Prompt injection and hallucination evaluation.
-
-
-
-An Application API credential was denied dataset access (HTTP 403), while the Developer credential successfully retrieved the evaluation dataset.
-
-
-
-These implementations are learning prototypes rather than production-ready security controls. Prompt restrictions alone do not guarantee resistance to prompt injection.
-
-
-
-\## Setup
-
-
-
-Create and activate a Python virtual environment:
-
-
+## Installation
 
 ```powershell
-
+git clone https://github.com/iainbaird/learning-ai-langgraph.git
+cd learning-ai-langgraph
 python -m venv .venv
-
-.\\.venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-Install dependencies:
-
-
-
-```powershell
-
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
+Copy-Item .env.example .env
 ```
 
+Add your OpenAI and Langfuse API credentials to `.env`.
 
+The evaluation script requires a Langfuse dataset named
+`email-classification`, containing email inputs and expected
+classification outputs.
 
-Copy `.env.example` to `.env` and configure the required OpenAI and Langfuse credentials.
-
-
-
-The email evaluation script requires a Langfuse dataset named `email-classification`, containing email inputs and expected classification outputs.
-
-
-
-Run the individual experiments:
-
-
+## Running the Examples
 
 ```powershell
-
-python test\_email\_workflow.py
-
-python test\_email\_evaluation.py
-
-python test\_document\_agent.py
-
+python test_email_workflow.py
+python test_email_evaluation.py
+python test_document_agent.py
 ```
 
+Individual scripts contain implementation comments and execution
+flows. API credentials and virtual environments are excluded
+from version control. OpenAI API usage may incur charges.
 
+## Roadmap
 
-\## Learning Objectives
+- [x] State management, nodes and edges
+- [x] Conditional workflow routing
+- [x] Message reducers and native tool calling
+- [x] Cyclic agentic workflows
+- [x] Multimodal document analysis
+- [x] Workflow visualisation
+- [x] AI observability and automated evaluation
+- [x] Token and cost optimisation
+- [ ] Persistent state and checkpointing
+- [ ] Human-in-the-loop execution
 
+## Acknowledgements
 
-
-\- \[x] State management
-
-\- \[x] Nodes and edges
-
-\- \[x] Conditional routing
-
-\- \[x] Message reducers
-
-\- \[x] Native LLM tool calling
-
-\- \[x] Cyclic agentic execution
-
-\- \[x] Multimodal document analysis
-
-\- \[x] Graph visualisation
-
-\- \[x] AI observability
-
-\- \[x] Automated LLM evaluation
-
-\- \[x] Token and cost optimisation
-
-
-
-\## Reference
-
-
-
-\[Hugging Face Agents Course — LangGraph](https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction)
-
-
-
-All vehicle leasing documents and customer data used in this project are fictional and intended solely for educational purposes.
-
+Based on the [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/),
+with independent vehicle leasing implementations and experiments.
